@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/layout :: head">
+    <title>Quản Lý Nhạc</title>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header-section">
+            <h1 class="display-4 mb-3">
+                <i class="bi bi-music-note-beamed"></i>
+                Quản Lý Nhạc
+            </h1>
+            <p class="lead mb-0">Khám phá và quản lý bộ sưu tập nhạc của bạn</p>
+        </div>
+
+        <!-- Danh sách nhạc -->
+        <div class="row">
+            <div class="col-12">
+                <h2 class="section-title">
+                    <i class="bi bi-list-ul music-icon"></i>
+                    Danh Sách Bài Hát
+                </h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <table>
+                <thead>
+                <tr>
+                    <th>Tên ca sĩ</th>
+                    <th>Thể loại nhạc</th>
+                    <th>Tên bài hát</th>
+                    <th>Phát</th>
+                    <th>Update</th>
+                    <th>Xóa</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row, rowStart :${musicList}">
+                    <td th:text="${row.tenCaSi}"></td>
+                    <td th:text="${row.theLoaiNhac}"></td>
+                    <td th:text="${row.tenBaiHat}"></td>
+                    <td><!-- ...cột phát nhạc... --></td>
+                    <td><a th:href="@{/music/update/{id}(id=${row.id})}">Edit</a></td>
+                    <td><!-- ...cột xóa... --></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

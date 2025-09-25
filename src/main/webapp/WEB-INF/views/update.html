@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/layout :: head">
+    <title>Update Music</title>
+</head>
+<body>
+<div>
+    <form th:action="@{/music/update}" th:object="${music}" method="post">
+        <input type="hidden" th:field="*{id}" />
+        <div>
+            <label for="tenBaiHat">Tên bài hát</label>
+            <input type="text" id="tenBaiHat" th:field="*{tenBaiHat}" />
+            <div class="text-danger small" th:if="${#fields.hasErrors('tenBaiHat')}" th:errors="*{tenBaiHat}"></div>
+        </div>
+        <div>
+            <label for="tenCaSi">Tên Ca Sĩ</label>
+            <input type="text" id="tenCaSi" th:field="*{tenCaSi}" />
+            <div class="text-danger small" th:if="${#fields.hasErrors('tenCaSi')}" th:errors="*{tenCaSi}"></div>
+        </div>
+        <div>
+            <label for="theLoaiNhac">Thể loại nhạc</label>
+            <input type="text" id="theLoaiNhac" th:field="*{theLoaiNhac}" />
+            <div class="text-danger small" th:if="${#fields.hasErrors('theLoaiNhac')}" th:errors="*{theLoaiNhac}"></div>
+        </div>
+        <input type="submit" value="Edit">
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/layout :: head">
+    <title>Tạo bài viết</title>
+</head>
+<body>
+<!-- Form tạo bài hát mới -->
+<div class="form-section">
+    <h2 class="section-title text-center mb-4">
+        <i class="bi bi-plus-circle music-icon"></i>
+        Thêm Bài Hát Mới
+    </h2>
+
+    <form th:action="@{/music/save}" th:object="${music}" method="post" novalidate="novalidate">
+        <input type="hidden" th:field="*{id}">
+        <table>
+            <tr>
+                <td><label for="tenCaSi">Tên ca sĩ</label></td>
+                <td><input type="text" id="tenCaSi" th:field="*{tenCaSi}"></td>
+                <div class="text-danger small" th:if="${#fields.hasErrors('tenCaSi')}" th:errors="*{tenCaSi}"></div>
+
+            </tr>
+            <tr>
+                <td><label for="theLoaiNhac">Thể loại nhạc</label></td>
+                <td><input type="text" id="theLoaiNhac" th:field="*{theLoaiNhac}"></td>
+                <div class="text-danger small" th:if="${#fields.hasErrors('theLoaiNhac')}" th:errors="*{theLoaiNhac}"></div>
+
+            </tr>
+            <tr>
+                <td><label for="tenBaiHat">Tên bài hát</label></td>
+                <td><input type="text" id="tenBaiHat" th:field="*{tenBaiHat}"></td>
+                <div class="text-danger small" th:if="${#fields.hasErrors('tenBaiHat')}" th:errors="*{tenBaiHat}"></div>
+
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="submit" value="Save">
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+</body>
+</html>
